@@ -466,7 +466,7 @@ MonoBehaviour:
     m_Bits: 64
   speed: 1
   playerDetectRange: 10
-  attackCooldown: 2
+  attackCooldown: 4
   attackRange: 10
   animator: {fileID: 1081425517454084224}
   enemyHeight: 1.25
