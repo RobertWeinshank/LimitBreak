@@ -6,6 +6,17 @@ TagManager:
   tags:
   - LookDirection
   - Enemy
+  - BossHead
+  - BossBody
+  - BossShoulder
+  - BossRArm
+  - BossLArm
+  - Slime
+  - MediumSlime
+  - SmallSlime
+  - Dummy
+  - Boundry
+  - Demoness
   layers:
   - Default
   - TransparentFX

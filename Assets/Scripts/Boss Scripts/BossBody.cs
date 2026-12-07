@@ -2,7 +2,10 @@ using UnityEngine;
 
 public class BossBody : MonoBehaviour
 {
+    public BossMain bossMain;
+    
     public Animator animator;
+    public EdgeCollider2D edgeCollider;
     public int maxHealth;
     public int currentHealth;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -14,7 +17,10 @@ public class BossBody : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (currentHealth == 0)
+        {
+            bossMain.bodyDestroyed = true;
+        }
     }
     public void ChangeHealth(int amount)
     {

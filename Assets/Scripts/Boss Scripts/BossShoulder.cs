@@ -2,7 +2,11 @@ using UnityEngine;
 
 public class BossShoulder : MonoBehaviour
 {
+    public BossMain bossMain;
+
     public Animator animator;
+    public EdgeCollider2D edgeCollider;
+
     public int maxHealth;
     public int currentHealth;
     
@@ -15,7 +19,10 @@ public class BossShoulder : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (currentHealth == 0)
+        {
+            bossMain.shoulderDestroyed = true;
+        }
     }
 
     public void ChangeHealth(int amount)

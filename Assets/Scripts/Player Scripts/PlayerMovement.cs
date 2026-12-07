@@ -23,6 +23,8 @@ public class PlayerMovement : MonoBehaviour
     public float timer = 2;
     public float meditateTimer = 1;
 
+    public bool dashing = false;
+
     Vector2 shootPosition;
     Vector2 futurePosition;
 
@@ -54,26 +56,58 @@ public class PlayerMovement : MonoBehaviour
 
             timer += Time.deltaTime;
             meditateTimer += Time.deltaTime;
-            if (Input.GetMouseButtonDown(0))
+            if (!dashing)
             {
-                if (timer > .15)
+                if (Input.GetMouseButtonDown(0))
                 {
-                    timer = 0;
-                    //shoot();
-                    animator.SetBool("isWalking", false);
-                    animator.SetBool("isIdle", false);
-                    animator.SetBool("isCharging", false);
-                    animator.SetBool("isAttacking", true);
-                    //playerHealth.ChangeLimit(fireballDamage);
+                    if (timer > .15)
+                    {
+                        timer = 0;
+                        //shoot();
+                        animator.SetBool("isDashing", false);
+                        animator.SetBool("isWalking", false);
+                        animator.SetBool("isIdle", false);
+                        animator.SetBool("isCharging", false);
+                        animator.SetBool("isAttacking", true);
+                        //playerHealth.ChangeLimit(fireballDamage);
+                    }
                 }
             }
-            if(Input.GetKey(KeyCode.E))
+            //if (Input.GetMouseButtonDown(0))
+            //{
+            //    if (timer > .15)
+            //    {
+            //        timer = 0;
+            //        //shoot();
+            //        animator.SetBool("isDashing", false);
+            //        animator.SetBool("isWalking", false);
+            //        animator.SetBool("isIdle", false);
+            //        animator.SetBool("isCharging", false);
+            //        animator.SetBool("isAttacking", true);
+            //        //playerHealth.ChangeLimit(fireballDamage);
+            //    }
+            //}
+            
+            if(Input.GetKeyDown(KeyCode.Space))
+            {
+                //speed = 50;
+                Debug.Log("penis");
+                animator.SetBool("isWalking", false);
+                animator.SetBool("isIdle", false);
+                animator.SetBool("isCharging", false);
+                animator.SetBool("isAttacking", false);
+                animator.SetBool("isDashing", true);
+            }
+
+
+            if (Input.GetKey(KeyCode.E))
             {
                 if (meditateTimer > 1)
                 {
                     meditateTimer = 0;
                     if (playerHealth.currentLimit > 0)
                     {
+                        animator.SetBool("isDashing", false);
                         animator.SetBool("isWalking", false);
                         animator.SetBool("isIdle", false);
                         animator.SetBool("isAttacking", false);
@@ -152,6 +186,18 @@ public class PlayerMovement : MonoBehaviour
             fireball.GetComponent<Fireball>().Setup(-shootDirection, 10f);
         }
 
+    }
+
+    public void increaseSpeed()
+    {
+        speed = 15;
+        dashing = true;
+    }
+    public void resetSpeed()
+    {
+        speed = 10;
+        animator.SetBool("isDashing", false);
+        dashing = false;
     }
 
     public void endShoot()
