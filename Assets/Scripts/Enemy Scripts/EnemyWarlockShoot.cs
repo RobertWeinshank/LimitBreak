@@ -11,6 +11,7 @@ public class EnemyWarlockShoot : MonoBehaviour
     private float shootTimer;
 
     private GameObject player;
+    public AudioSource shootClip;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -42,5 +43,6 @@ public class EnemyWarlockShoot : MonoBehaviour
     public void shoot()
     {
         Instantiate(magic, magicPos.position, Quaternion.identity);
+        shootClip.Play();
     }
 }

@@ -6,14 +6,14 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: 4f62b7ffc9e8acb45b1f2ffcdc51f969
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
     path: Assets/Scenes/VictoryScene.unity
     guid: e9022a7225b4cb647bcda1de4718370f
-  - enabled: 1
-    path: Assets/Scenes/MainMenu.unity
-    guid: 4f62b7ffc9e8acb45b1f2ffcdc51f969
   - enabled: 1
     path: Assets/Scenes/Respawn.unity
     guid: 35c61408e476c81459a04ceff82919ad

@@ -6,6 +6,7 @@ public class EnemyShootMagic : MonoBehaviour
     
     public GameObject magic;
     public Transform magicPos;
+    public AudioSource shootClip;
 
     private float timer;
 
@@ -37,5 +38,6 @@ public class EnemyShootMagic : MonoBehaviour
     public void shoot()
     {
         Instantiate(magic, magicPos.position, Quaternion.identity);
+        shootClip.Play();
     }
 }

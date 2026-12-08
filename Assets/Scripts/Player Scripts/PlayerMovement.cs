@@ -6,6 +6,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Animator animator;
     public PlayerHealth playerHealth;
     private Rigidbody2D rb;
+    public AudioSource shootClip;
 
     public float speed = 10.0f;
 
@@ -69,6 +70,7 @@ public class PlayerMovement : MonoBehaviour
                         animator.SetBool("isIdle", false);
                         animator.SetBool("isCharging", false);
                         animator.SetBool("isAttacking", true);
+                        //shootClip.Play();
                         //playerHealth.ChangeLimit(fireballDamage);
                     }
                 }
@@ -174,6 +176,7 @@ public class PlayerMovement : MonoBehaviour
     {
         GameObject fireball = Instantiate(magic, shootPosition, Quaternion.identity);
         Vector2 shootDirection = (mouseDirection).normalized;
+        shootClip.Play();
 
         //fireball.GetComponent<Fireball>().Setup(shootDirection, 10f);
 

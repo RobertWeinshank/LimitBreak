@@ -6,7 +6,7 @@ public class EnemyCombat : MonoBehaviour
     public Transform attackPoint;
     public float weaponRange;
     public LayerMask playerLayer;
-
+    public AudioSource swordClip;
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -24,6 +24,7 @@ public class EnemyCombat : MonoBehaviour
         {
             hits[0].GetComponent<PlayerHealth>().ChangeHealth(-damage);
             Debug.Log("Player hit");
+            swordClip.Play();
         }
     }
 

@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class BossMain : MonoBehaviour
 {
+    //public BossShoot bossShoot;
+    
     public BossHead bossHead;
     public BossBody bossBody;
     public BossShoulder bossShoulder;
@@ -13,15 +15,18 @@ public class BossMain : MonoBehaviour
 
     public bool rightAttack = false;
     public bool leftAttack = false;
+    //public bool shootAttack = false;
 
     public bool headDestroyed = false;
     public bool bodyDestroyed = false;
     public bool shoulderDestroyed = false;
     public bool larmDestroyed = false;
     public bool rarmDestroyed = false;
+    public bool bossDestroyed = false;
 
     public float rAttackTimer;
     public float lAttackTimer;
+    //public float shootAttackTimer;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -34,6 +39,7 @@ public class BossMain : MonoBehaviour
     {
         rAttackTimer += Time.deltaTime;
         lAttackTimer += Time.deltaTime;
+        //shootAttackTimer += Time.deltaTime;
 
         if (leftAttack) 
         {
@@ -59,6 +65,11 @@ public class BossMain : MonoBehaviour
             }
         }
 
+        //if(shootAttack)
+        //{
+        //    bossShoot
+        //}
+
         if (headDestroyed)
         {
             bossHead.animator.SetBool("isDestroyed", true);
@@ -77,19 +88,20 @@ public class BossMain : MonoBehaviour
         if (larmDestroyed)
         {
             bossLArm.animator.SetBool("isDestroyed", true);
-            bossLArm.transform.position = new Vector3(-55.25f, 50.7f, 0);
+            bossLArm.transform.position = new Vector3(-55.25f, 28.5f, 0);
             bossLArm.capsuleCollider.enabled = false;
         }
         if (rarmDestroyed)
         {
             bossRArm.animator.SetBool("isDestroyed", true);
-            bossRArm.transform.position = new Vector3(-43.85f, 50.7f, 0);
+            bossRArm.transform.position = new Vector3(-43.85f, 28.5f, 0);
             bossRArm.capsuleCollider.enabled = false;
         }
 
         if (headDestroyed && bodyDestroyed && shoulderDestroyed && larmDestroyed && rarmDestroyed)
         {
             Debug.Log("YIPPIE");
+            bossDestroyed = true;
         }
     }
 
